@@ -2,6 +2,8 @@
 
 A small repository for explicit model routing and native Antigravity agent definitions.
 
+<img src="assets/gemini-avengers.webp" width="520" alt="Fable, Sol, Carbon, and Neon as brick minifigures in a workshop">
+
 ## The DHH post
 
 DHH's post says to combine models according to their strengths: Fable reviews design, Sol finds edge cases, Carbon designs architecture, and Neon handles the remaining implementation work.
