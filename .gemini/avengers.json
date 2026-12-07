@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "roles": {
+    "architecture": {
+      "provider": "agy",
+      "agent": "avengers-carbon-architect",
+      "model": "gemini-4-carbon-high",
+      "mode": "plan"
+    },
+    "review": {
+      "provider": "agy",
+      "agent": "avengers-carbon-reviewer",
+      "model": "gemini-4-carbon-high",
+      "mode": "plan"
+    },
+    "implementation": {
+      "provider": "agy",
+      "agent": "avengers-neon-builder",
+      "model": "gemini-4-neon-high",
+      "mode": "accept-edits"
+    }
+  }
+}

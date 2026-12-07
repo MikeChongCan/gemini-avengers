@@ -4,3 +4,10 @@ __pycache__/
 .env.*
 !.env.example
 artifacts/
+
+# Commit the repository-owned Gemini routing files.
+!.gemini/
+!.gemini/config/
+!.gemini/config/agents/
+!.gemini/avengers.json
+!.gemini/config/agents/*.md
