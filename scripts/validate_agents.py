@@ -18,7 +18,10 @@ def main():
             "version": "0.1.0",
             "description": "Explicit model routing and agent personas.",
         }))
-        shutil.copytree(ROOT / ".agents" / "agents", plugin / "agents")
+        (plugin / "agents").mkdir()
+        for directory in (ROOT / ".gemini/config/agents", ROOT / ".agents/agents"):
+            for agent in directory.glob("*.md"):
+                shutil.copy2(agent, plugin / "agents" / agent.name)
         return subprocess.run(["agy", "plugin", "validate", str(plugin), "--strict", "--json"]).returncode
 
 

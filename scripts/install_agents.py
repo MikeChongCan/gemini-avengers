@@ -13,8 +13,9 @@ def main():
     actions.add_argument("--remove", action="store_true", help="Remove only this repo's symlinks.")
     args = parser.parse_args()
     target = Path.home() / ".gemini" / "config" / "agents"
-    pairs = [(source, target / source.name)
-             for source in sorted((ROOT / ".agents" / "agents").glob("*.md"))]
+    sources = sorted((ROOT / ".gemini/config/agents").glob("*.md"))
+    sources += sorted((ROOT / ".agents/agents").glob("*.md"))
+    pairs = [(source, target / source.name) for source in sources]
     for source, dest in pairs:
         owned = dest.is_symlink() and dest.resolve() == source.resolve()
         if (dest.exists() or dest.is_symlink()) and not owned:
@@ -37,4 +38,3 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

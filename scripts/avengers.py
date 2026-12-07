@@ -46,7 +46,11 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="Print routing without a worker.")
     parser.add_argument("--check", action="store_true", help="Check prerequisites; no inference.")
     args = parser.parse_args()
-    roles = json.loads((ROOT / "avengers.json").read_text())["roles"]
+    roles = {}
+    for config, agent_dir in [(ROOT / ".gemini/avengers.json", ROOT / ".gemini/config/agents"),
+                              (ROOT / "avengers.json", ROOT / ".agents/agents")]:
+        for name, role in json.loads(config.read_text())["roles"].items():
+            roles[name] = dict(role, agent_dir=agent_dir)
     if args.list:
         for name, role in roles.items():
             print(name + "\t" + role["provider"] + "\t" + role["model"])
@@ -62,7 +66,7 @@ def main():
     workspace = args.workspace.expanduser().resolve()
     if not workspace.is_dir():
         parser.error("--workspace must be an existing directory.")
-    persona = (ROOT / ".agents" / "agents" / (role["agent"] + ".md")).read_text()
+    persona = (role["agent_dir"] / (role["agent"] + ".md")).read_text()
     sections = persona.split("---", 2)
     if len(sections) != 3:
         parser.error("Agent file is missing YAML frontmatter.")

@@ -20,7 +20,7 @@ On installed agy 1.5.25, `agy agents` from this initialized repository listed on
 
 The reversible global installer was applied for verification. All five Avengers agents then appeared in `agy agents`. The installer removed its five links afterward. Existing global agents were preserved.
 
-The wrapper embeds role instructions and selects the provider/model directly, so its routing does not depend on native workspace discovery.
+Gemini config now lives in `.gemini/avengers.json` and Gemini role files in `.gemini/config/agents/`. The wrapper reads those repo paths directly. Claude and Codex roles remain in `avengers.json` and `.agents/agents/`. This makes repo-level `.gemini/` functional for explicit Gemini routing; it does not claim native agy discovery from that directory.
 
 ## Limits and decisions
 

@@ -57,7 +57,9 @@ python3 ~/Downloads/gemini-avengers/scripts/avengers.py architecture \
   --workspace ~/Downloads/your-repo 'Design a sync mechanism for the existing code.'
 ```
 
-The wrapper embeds the agent's instructions in the task. It does not depend on the target repository discovering this repository's native agents.
+Gemini role config lives in `.gemini/avengers.json`; Gemini role files live in `.gemini/config/agents/`. The wrapper reads these repo files explicitly. Claude and Codex routing lives in `avengers.json`, with personas in `.agents/agents/`.
+
+The wrapper embeds the role instructions in the task. Repo-level `.gemini/` is supported by this wrapper; native agy discovery from that directory is not claimed.
 
 Task text can come from stdin:
 
@@ -75,7 +77,7 @@ Official workspace location:
 
 Global location: `~/.gemini/config/agents/<name>.md`.
 
-A repository-level `.gemini/config/agents` folder is not the documented workspace location.
+This repo stores Gemini role files in `.gemini/config/agents/` for its explicit wrapper. To use them as native agy agents, run the global installer below. Native workspace discovery is documented for `.agents/agents/`.
 
 Example:
 
