@@ -10,8 +10,8 @@ Claude models must use this repository's inline launcher. Use English only.
 ## Start
 
 ```sh
-python3 scripts/avengers.py design-review 'Review UI states and accessibility.'
-python3 scripts/avengers.py edge-cases 'Find cancellation and retry bugs.'
+uv run --no-project scripts/avengers.py design-review 'Review UI states and accessibility.'
+uv run --no-project scripts/avengers.py edge-cases 'Find cancellation and retry bugs.'
 ```
 
 The launcher starts hc with `--bg --no-parent --outlive-parent`. A login shell runs the agent. Rex displays `hc attach` in the `avengers` session. Closing Rex does not stop the worker. Every argument is shell quoted. Permission bypass is not enabled.

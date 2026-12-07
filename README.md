@@ -28,24 +28,24 @@ Fable is an alias, so its underlying model can change. Use a provider's verified
 
 ## Use
 
-Requirements: Python 3, signed-in agy, and, for the external roles, Claude Code or Codex plus hc and Rex.
+Install uv and sign in to agy. External roles also need Claude Code or Codex, plus hc and Rex.
 
 ```sh
 cd ~/Downloads/gemini-avengers
-python3 scripts/avengers.py --list
-python3 scripts/avengers.py architecture --check
-python3 scripts/avengers.py architecture 'Design an offline-first notes app.'
-python3 scripts/avengers.py review 'Review the current architecture and error handling.'
-python3 scripts/avengers.py implementation 'Implement the approved design and run related tests.'
-python3 scripts/avengers.py design-review 'Review the UI states and accessibility.'
-python3 scripts/avengers.py edge-cases 'Find cancellation, retry, and concurrency bugs.'
+uv run --no-project scripts/avengers.py --list
+uv run --no-project scripts/avengers.py architecture --check
+uv run --no-project scripts/avengers.py architecture 'Design an offline-first notes app.'
+uv run --no-project scripts/avengers.py review 'Review the current architecture and error handling.'
+uv run --no-project scripts/avengers.py implementation 'Implement the approved design and run related tests.'
+uv run --no-project scripts/avengers.py design-review 'Review the UI states and accessibility.'
+uv run --no-project scripts/avengers.py edge-cases 'Find cancellation, retry, and concurrency bugs.'
 ```
 
 Inspect routing without calling a model or starting a worker:
 
 ```sh
-python3 scripts/avengers.py design-review 'Review the settings screen.' --dry-run
-python3 scripts/avengers.py review 'Review the code.' --model opus --dry-run
+uv run --no-project scripts/avengers.py design-review 'Review the settings screen.' --dry-run
+uv run --no-project scripts/avengers.py review 'Review the code.' --model opus --dry-run
 ```
 
 The second example routes Claude through hc/Rex even though the role normally uses Carbon.
@@ -53,7 +53,7 @@ The second example routes Claude through hc/Rex even though the role normally us
 Work in another repository:
 
 ```sh
-python3 ~/Downloads/gemini-avengers/scripts/avengers.py architecture \
+uv run --no-project ~/Downloads/gemini-avengers/scripts/avengers.py architecture \
   --workspace ~/Downloads/your-repo 'Design a sync mechanism for the existing code.'
 ```
 
@@ -64,7 +64,7 @@ The wrapper embeds the role instructions in the task. Repo-level `.gemini/` is s
 Task text can come from stdin:
 
 ```sh
-cat task.md | python3 scripts/avengers.py architecture
+cat task.md | uv run --no-project scripts/avengers.py architecture
 ```
 
 ## Define a native agy agent
@@ -123,10 +123,10 @@ A Neon parent session does not turn into Carbon when invoking an agent with a Ca
 Official docs declare workspace discovery. On this machine, `agy agents` did not list the workspace files. The tested fallback is a global symlink install:
 
 ```sh
-python3 scripts/install_agents.py          # Preview
-python3 scripts/install_agents.py --apply  # Link the five native agents
+uv run --no-project scripts/install_agents.py          # Preview
+uv run --no-project scripts/install_agents.py --apply  # Link the five native agents
 agy agents
-python3 scripts/install_agents.py --remove # Remove only this repo's links
+uv run --no-project scripts/install_agents.py --remove # Remove only this repo's links
 ```
 
 The installer refuses to replace existing unrelated agents. The model-routing wrapper works without installing native agents. See [verification](docs/verification.md).
@@ -165,12 +165,12 @@ This is task routing, not an automatic agent team or a four-model pipeline.
 ## Verify
 
 ```sh
-python3 -m unittest discover -s tests -v
-python3 scripts/validate_agents.py
-python3 scripts/avengers.py architecture --check
-python3 scripts/avengers.py implementation --check
-python3 scripts/avengers.py design-review --check
-python3 scripts/avengers.py edge-cases --check
+uv run --no-project python -m unittest discover -s tests -v
+uv run --no-project scripts/validate_agents.py
+uv run --no-project scripts/avengers.py architecture --check
+uv run --no-project scripts/avengers.py implementation --check
+uv run --no-project scripts/avengers.py design-review --check
+uv run --no-project scripts/avengers.py edge-cases --check
 ```
 
 The tests use fake CLIs. Checks do not call a model. The hc/Rex smoke check used a local Python process, not a model task.
