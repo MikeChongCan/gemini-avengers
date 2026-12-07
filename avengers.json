@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "roles": {
+    "architecture": {
+      "provider": "agy",
+      "agent": "avengers-carbon-architect",
+      "model": "gemini-4-carbon-high",
+      "mode": "plan"
+    },
+    "review": {
+      "provider": "agy",
+      "agent": "avengers-carbon-reviewer",
+      "model": "gemini-4-carbon-high",
+      "mode": "plan"
+    },
+    "implementation": {
+      "provider": "agy",
+      "agent": "avengers-neon-builder",
+      "model": "gemini-4-neon-high",
+      "mode": "accept-edits"
+    },
+    "design-review": {
+      "provider": "claude",
+      "agent": "avengers-fable-designer",
+      "model": "fable",
+      "mode": "plan"
+    },
+    "edge-cases": {
+      "provider": "codex",
+      "agent": "avengers-sol-edge-cases",
+      "model": "gpt-6.2-sol",
+      "mode": "plan"
+    }
+  }
+}
