@@ -31,7 +31,6 @@ Gemini config now lives in `.gemini/avengers.json` and Gemini role files in `.ge
 - Carbon is assigned architecture and optional code review, as Mike requested. Neon handles implementation.
 - New external CLI workspaces may show trust dialogs; the launcher does not accept them automatically.
 - No permission bypass flags are enabled. Direct agy plan mode is not an isolation boundary.
-- New repository visibility defaults to private because visibility was not specified.
 
 ## Sources
 
